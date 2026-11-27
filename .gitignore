@@ -1,0 +1,9 @@
+*.out
+*.bin
+*.b64
+*.hex
+__pycache__/
+.pyc
+.pyo
+.pyd
+.env/
