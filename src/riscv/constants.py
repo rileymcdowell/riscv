@@ -1,5 +1,7 @@
 BYTEORDER = "little"
 
+BYTES_PER_INSTRUCTION = 4
+
 # Opcode constants for RISC-V instructions
 
 REGISTER_MATH_OPCODE = 0b0110011

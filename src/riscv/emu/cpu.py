@@ -1,10 +1,7 @@
 from dataclasses import dataclass
 from typing import List
-from riscv.constants import BYTEORDER
+from riscv.constants import BYTEORDER, REGISTER_NAMES, BYTES_PER_INSTRUCTION
 import riscv.constants as rvconst
-
-BYTES_PER_INSTRUCTION = 4
-
 
 @dataclass
 class Instruction:
@@ -100,12 +97,14 @@ class Register32:
     def __init__(self, name, initial_value=0):
         self.name = name
         self.value = initial_value
+        self.read_only = name.lower() == "zero"
 
     def read(self):
         return self.value
 
     def write(self, value):
-        self.value = value
+        if not self.read_only:
+            self.value = value
 
     def __add__(self, other):
         if isinstance(other, Register32):
@@ -118,18 +117,6 @@ class Register32:
     def __str__(self):
         return f"Register({self.name}={self.value})"
 
-REGISTER_NAMES = [
-    "zero",  # Always zero
-    "ra",  # Return address
-    "sp",  # Stack pointer
-    "gp",  # Global pointer
-    "tp",  # Thread pointer
-    "t0", "t1", "t2",  # Temporary registers
-    "s0", "fp", "s1",  # Saved registers
-    "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7",  # Function arguments and return values
-    "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11",  # Saved registers
-    "t3", "t4", "t5", "t6"  # Temporary registers
-]
 
 class RegisterList(List):
     """

@@ -37,18 +37,23 @@ class Instruction:
         if self.format == InstructionFormat.R:
             rd, rs1, rs2 = args
             return self.funct7 << 25 | rs2 << 20 | rs1 << 15 | self.funct3 << 12 | rd << 7 | self.opcode
-        if self.format == InstructionFormat.I:
+        elif self.format == InstructionFormat.I:
             rd, rs1, imm = args
             return imm << 20 | rs1 << 15 | self.funct3 << 12 | rd << 7 | self.opcode
-        if self.format == InstructionFormat.U:
+        elif self.format == InstructionFormat.U:
             rd, imm = args
             return imm << 12 | rd << 7 | self.opcode
+        else:
+            raise NotImplemented(f"Instruction format {self.format} not implemented.")
 
 INSTRUCTIONS = dict(map(lambda x: (x.name, x), [
-    Instruction("add", InstructionFormat.R, rvconst.REGISTER_MATH_OPCODE, 0x00, 0x00),
-    Instruction("sub", InstructionFormat.R, rvconst.REGISTER_MATH_OPCODE, 0x00, 0x20),
-    Instruction("addi", InstructionFormat.I, rvconst.IMMEDIATE_MATH_OPCODE, 0x00, None),
+    Instruction("add", InstructionFormat.R, rvconst.REGISTER_MATH_OPCODE, 0x0, 0x00),
+    Instruction("sub", InstructionFormat.R, rvconst.REGISTER_MATH_OPCODE, 0x0, 0x20),
+    Instruction("addi", InstructionFormat.I, rvconst.IMMEDIATE_MATH_OPCODE, 0x0, None),
     Instruction("lui", InstructionFormat.U, rvconst.LOAD_UPPER_IMMEDIATE_OPCODE, None, None),
+    Instruction("lb", InstructionFormat.I, rvconst.LOAD_OPCODE, 0x0, None),
+    Instruction("jal", InstructionFormat.J, rvconst.JUMP_LINK_OPCODE, None, None),
+    Instruction("beq", InstructionFormat.B, rvconst.BRANCH_OPCODE, 0x0, None)
 ]))
 
 def line_to_machine_code(line: AsmLine) -> int:
